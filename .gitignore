@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+build/
+.vercel
+.env
+.env*.local
+tsconfig.tsbuildinfo
+_asset_backups/
+*.bak-*
+.DS_Store

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <meta name="description" content="ÉRAYA — a self-initiated jewellery brand world. A visual concept case study from AVOZA, combining jewellery, emotion, art direction and editorial photography." />
+  <title>ÉRAYA — Jewellery Concept Case Study | AVOZA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#090909; --ink2:#151414; --cream:#e7e2da; --paper:#f2eee8; --muted:#99928d; --line:rgba(255,255,255,.19); --red:#690002; --serif:'Bodoni Moda','Didot','Times New Roman',serif; --sans:'DM Sans',Arial,sans-serif; --geo:'Space Grotesk',sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--ink); color:var(--paper); font:400 15px/1.6 var(--sans); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    body.lock { overflow:hidden; }
+    ::selection { background:var(--red); color:#fff; }
+    img { display:block; width:100%; height:100%; object-fit:cover; }
+    a { color:inherit; text-decoration:none; }
+    button { color:inherit; font:inherit; cursor:pointer; }
+    button:focus-visible,a:focus-visible { outline:2px solid #c6aaa0; outline-offset:6px; }
+    .eyebrow { font:600 10px/1.4 var(--geo); letter-spacing:.25em; text-transform:uppercase; }
+    .eyebrow i { font-style:normal; color:#ad817f; }
+    .serif { font-family:var(--serif); font-weight:400; }
+    .thin-rule { height:1px; background:currentColor; opacity:.22; }
+    .section-shell { width:min(100% - 96px,1490px); margin-inline:auto; }
+    .grain:after { content:""; pointer-events:none; position:absolute; inset:0; z-index:3; opacity:.13; mix-blend-mode:soft-light; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E"); }
+    #progress { position:fixed; z-index:120; top:0; left:0; width:0; height:2px; background:#ae8e83; pointer-events:none; }
+    .hero { position:relative; min-height:850px; height:100svh; background:#090909; isolation:isolate; overflow:hidden; }
+    .hero-photo { appearance:none; border:0; padding:0; cursor:zoom-in; position:absolute; top:0; right:0; width:53.8%; height:100%; overflow:hidden; background:#2b2321; }
+    .hero-photo img { object-position:50% 28%; filter:brightness(.78) saturate(.74); transform:scale(1.08); animation:heroImage 1.7s cubic-bezier(.22,1,.36,1) .15s both; }
+    .hero-photo:before { position:absolute; z-index:1; content:""; inset:0; background:linear-gradient(90deg,rgba(9,9,9,.86) 0%,rgba(9,9,9,.05) 32%,transparent 62%), linear-gradient(0deg,rgba(9,9,9,.55),transparent 33%); }
+    @keyframes heroImage { from { transform:scale(1.18); filter:brightness(.32) saturate(.5); } to { transform:scale(1.06); filter:brightness(.78) saturate(.74); } }
+    .hero-v-line { position:absolute; z-index:2; top:52px; left:47px; bottom:56px; width:1px; background:rgba(255,255,255,.22); }
+    .hero-content { pointer-events:none; position:relative; z-index:4; display:flex; flex-direction:column; justify-content:space-between; height:100%; padding:68px 47px 47px 8.7%; }
+    .hero-content a { pointer-events:auto; }
+    .hero-top { display:flex; gap:65px; align-items:center; color:#d2ccc6; }
+    .hero-top .eyebrow:nth-child(2) { color:#958a84; }
+    .hero-title { margin:0; font:400 clamp(110px,15.8vw,290px)/.88 var(--serif); letter-spacing:-.075em; white-space:nowrap; margin-left:-.065em; text-shadow:0 4px 38px rgba(0,0,0,.12); animation:textIn 1.3s cubic-bezier(.22,1,.36,1) .45s both; }
+    @keyframes textIn { from { opacity:0; transform:translateY(65px); } to { opacity:1; transform:translateY(0); } }
+    .hero-middle { position:relative; margin-top:auto; margin-bottom:auto; }
+    .hero-sub { display:flex; align-items:flex-end; justify-content:space-between; gap:50px; max-width:860px; }
+    .hero-sub h2 { font:400 clamp(23px,3vw,49px)/1.25 var(--serif); max-width:350px; margin:38px 0 0; letter-spacing:-.035em; }
+    .hero-bottom { display:flex; align-items:end; justify-content:space-between; gap:15px; }
+    .hero-bottom .meta { display:flex; gap:60px; }
+    .hero-bottom .meta span { max-width:170px; text-transform:uppercase; font:500 10px/1.7 var(--geo); letter-spacing:.13em; color:#ded8d2; }
+    .scroll-cue { display:flex; gap:16px; align-items:center; font:600 10px var(--geo); letter-spacing:.16em; text-transform:uppercase; }
+    .scroll-cue .arrow { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.45); border-radius:50%; font-size:18px; animation:bob 2.5s ease-in-out infinite; }
+    @keyframes bob { 50% { transform:translateY(6px); } }
+    .project-index { position:fixed; z-index:15; right:17px; top:50%; writing-mode:vertical-rl; transform:translateY(-50%); font:500 9px var(--geo); letter-spacing:.22em; color:#c5beba; mix-blend-mode:difference; pointer-events:none; }
+    .ticker { overflow:hidden; border-block:1px solid #2d2928; background:#0d0c0b; height:67px; display:flex; align-items:center; }
+    .ticker-track { display:flex; width:max-content; gap:48px; animation:run 32s linear infinite; }
+    .ticker-track span { white-space:nowrap; font:500 11px var(--geo); letter-spacing:.38em; text-transform:uppercase; }
+    .ticker-track b { color:#763c3d; font:400 19px var(--serif); }
+    @keyframes run { to { transform:translateX(-50%); } }
+    .manifesto { background:var(--cream); color:#1b1918; padding:148px 0 135px; }
+    .manifesto-header { display:flex; justify-content:space-between; align-items:start; padding-bottom:22px; border-bottom:1px solid #b9b2aa; }
+    .manifesto-header span:last-child { color:#817a74; }
+    .manifesto h2 { font:400 clamp(57px,7.3vw,132px)/1.04 var(--serif); letter-spacing:-.065em; max-width:1300px; margin:77px 0 48px; }
+    .manifesto h2 em { color:#7a6460; font-style:italic; }
+    .manifesto-foot { display:flex; align-items:end; justify-content:space-between; gap:30px; }
+    .manifesto-foot p { max-width:470px; margin:0 4vw 0 auto; font:400 clamp(16px,1.55vw,22px)/1.55 var(--sans); color:#66615b; }
+    .asterisk { font:400 80px var(--serif); color:#773c3b; line-height:.75; }
+    .image-button { appearance:none; border:0; padding:0; background:transparent; display:block; width:100%; position:relative; overflow:hidden; text-align:left; }
+    .image-button img { transition:transform 1.3s cubic-bezier(.22,1,.36,1), filter .6s; }
+    .image-button:hover img { transform:scale(1.05); }
+    .image-button .view-mark { opacity:0; pointer-events:none; position:absolute; z-index:5; left:50%; top:50%; transform:translate(-50%,-40%); width:110px; height:110px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.8); background:rgba(15,12,12,.4); backdrop-filter:blur(8px); border-radius:50%; font:600 10px var(--geo); letter-spacing:.16em; text-transform:uppercase; transition:opacity .3s,transform .4s; }
+    .image-button:hover .view-mark { opacity:1; transform:translate(-50%,-50%); }
+    .image-button:focus-visible .view-mark { opacity:1; }
+    .chapter { padding:135px 0; background:#0b0a0a; }
+    .chapter-top { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:19px; margin-bottom:70px; }
+    .chapter-top span:last-child { color:#807c77; }
+    .chapter-heading { display:flex; align-items:start; justify-content:space-between; gap:12%; margin-bottom:70px; }
+    .chapter-heading h2 { font:400 clamp(65px,8vw,142px)/.98 var(--serif); letter-spacing:-.06em; margin:0; max-width:980px; }
+    .chapter-heading p { max-width:270px; font:400 15px/1.7 var(--sans); color:#aaa29d; margin:18px 0; }
+    .portrait-story { display:grid; grid-template-columns:1.05fr .83fr; column-gap:8.5%; align-items:center; }
+    .portrait-story .left-portrait { height:min(75vw,820px); max-height:820px; background:#222; }
+    .portrait-story .left-portrait img { object-position:50% 36%; }
+    .right-portrait { padding-top:14%; }
+    .right-portrait .image-button { height:min(54vw,640px); }
+    .right-portrait .image-button img { object-position:50% 55%; }
+    .image-caption { display:flex; justify-content:space-between; gap:30px; margin-top:13px; font:500 10px/1.6 var(--geo); text-transform:uppercase; letter-spacing:.15em; color:#a29a94; }
+    .image-caption .num { color:#8d4544; }
+    .right-portrait .copy { font:400 clamp(24px,2.2vw,36px)/1.25 var(--serif); letter-spacing:-.03em; margin-top:75px; max-width:390px; }
+    .strategy { background:var(--cream); color:#201c1a; padding:105px 0 125px; }
+    .strategy .chapter-top { border-color:#a6a09a; }
+    .strategy-head { display:grid; grid-template-columns:.55fr 1fr; gap:6%; margin:30px 0 110px; }
+    .strategy-head h2 { font:400 clamp(70px,8.5vw,155px)/.94 var(--serif); margin:0; letter-spacing:-.065em; }
+    .strategy-head .description { max-width:580px; justify-self:end; align-self:end; font:400 clamp(19px,2vw,30px)/1.4 var(--serif); }
+    .strategy-columns { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid #ada59e; }
+    .strategy-point { padding:31px 32px 60px 0; min-height:220px; }
+    .strategy-point + .strategy-point { padding-left:32px; border-left:1px solid #bdb5ad; }
+    .strategy-point .point-no { font:500 10px var(--geo); letter-spacing:.18em; color:#7b4342; }
+    .strategy-point h3 { margin:43px 0 12px; font:400 40px/1.1 var(--serif); }
+    .strategy-point p { max-width:280px; margin:0; color:#746e68; font-size:14px; }
+    .details { background:#111111; padding:130px 0 145px; }
+    .details-head { display:grid; grid-template-columns:1fr .65fr; gap:10%; align-items:end; margin-bottom:90px; }
+    .details h2 { margin:30px 0 0; font:400 clamp(80px,10vw,170px)/.92 var(--serif); letter-spacing:-.07em; }
+    .details h2 em { font-style:italic; color:#9b7874; }
+    .details-head p { max-width:360px; color:#a9a09c; font:400 17px/1.65 var(--sans); }
+    .detail-stack { display:grid; grid-template-columns:.85fr 1.15fr; gap:5%; align-items:start; }
+    .detail-stack .image-button:first-child { height:min(76vw,830px); }
+    .detail-stack .image-button:last-child { height:min(91vw,1030px); }
+    .detail-stack .first { margin-top:15%; }
+    .detail-stack .last { margin-bottom:13%; }
+    .detail-stack img { object-position:50% 40%; }
+    .handwritten { font:italic 400 28px var(--serif); color:#ad938b; margin-top:65px; transform:rotate(-4deg); width:max-content; }
+    .quiet-line { background:#090909; padding:105px 0; text-align:center; }
+    .quiet-line p { font:400 clamp(54px,7vw,122px)/1.09 var(--serif); letter-spacing:-.063em; max-width:1250px; margin:0 auto; }
+    .quiet-line p em { color:#9c8580; font-style:italic; }
+    .editorial { background:#101010; padding:100px 0 135px; }
+    .editorial .chapter-heading { align-items:end; }
+    .editorial .chapter-heading h2 { font-size:clamp(70px,10vw,175px); }
+    .editorial-frames { display:grid; grid-template-columns:.86fr 1.14fr; gap:25px; align-items:end; }
+    .editorial-card { position:relative; }
+    .editorial-card:first-child { padding-top:70px; }
+    .editorial-card .image-button { height:min(85vw,900px); background:#363636; }
+    .editorial-card:nth-child(2) .image-button { height:min(77vw,760px); }
+    .editorial-card img { object-fit:contain; }
+    .editorial-note { font:500 10px var(--geo); letter-spacing:.2em; text-transform:uppercase; color:#b6a7a0; margin:48px 0 0; max-width:470px; }
+    .campaign { background:var(--red); color:#fff; position:relative; overflow:hidden; padding:120px 0 165px; }
+    .campaign .chapter-top { border-color:rgba(255,255,255,.36); }
+    .campaign-title { font:400 clamp(79px,13.8vw,245px)/.85 var(--serif); letter-spacing:-.075em; margin:35px 0 60px; max-width:1350px; }
+    .campaign-title em { font-style:italic; }
+    .campaign-images { display:grid; grid-template-columns:1fr .8fr; gap:8%; align-items:center; }
+    .campaign-images .art-image { height:min(76vw,920px); background:#7b342c; }
+    .campaign-images .art-image img { object-fit:contain; }
+    .campaign-side { padding-top:105px; }
+    .campaign-side .image-button { height:min(68vw,760px); background:#1d1d1d; }
+    .campaign-side img { object-fit:contain; }
+    .campaign-side .statement { max-width:360px; font:400 29px/1.25 var(--serif); margin:50px 0 0; }
+    .campaign .image-caption { color:#efdbd7; }
+    .image-count { font:400 14px var(--geo); letter-spacing:.2em; }
+    .process { background:#ece7e0; color:#161313; padding:125px 0 150px; }
+    .process .chapter-top { border-color:#afa6a0; }
+    .process-head { display:flex; justify-content:space-between; gap:60px; align-items:end; margin:25px 0 90px; }
+    .process h2 { font:400 clamp(85px,11vw,200px)/.9 var(--serif); letter-spacing:-.075em; margin:0; }
+    .process-head p { max-width:310px; color:#645c56; font:400 16px/1.7 var(--sans); }
+    .process-rows { border-top:1px solid #adaba5; }
+    .process-row { display:grid; grid-template-columns:75px 1fr .78fr 30px; align-items:center; gap:3%; border-bottom:1px solid #aaa49e; padding:31px 8px 34px 0; transition:padding .3s,background .3s; }
+    .process-row:hover { padding-left:14px; background:#ded6cc; }
+    .process-row .index { font:500 11px var(--geo); color:#8b504e; }
+    .process-row h3 { margin:0; font:400 clamp(29px,3.5vw,55px)/1.2 var(--serif); }
+    .process-row p { margin:0; font:400 13px/1.65 var(--sans); color:#6f6964; max-width:350px; }
+    .process-row .plus { font-size:22px; justify-self:end; font-weight:200; }
+    .archive { background:#0a0a0a; padding:125px 0 160px; }
+    .archive-head { display:flex; justify-content:space-between; align-items:end; gap:50px; margin-bottom:75px; }
+    .archive h2 { font:400 clamp(79px,10vw,165px)/.95 var(--serif); letter-spacing:-.065em; margin:23px 0 0; }
+    .archive-head p { max-width:330px; color:#99908b; font-size:15px; }
+    .archive-gallery { display:grid; grid-template-columns:.78fr 1.14fr .88fr; gap:20px; align-items:start; }
+    .archive-gallery article:nth-child(1) { margin-top:75px; }
+    .archive-gallery article:nth-child(3) { margin-top:145px; }
+    .archive-gallery .image-button { height:clamp(380px,45vw,720px); background:#2d2624; }
+    .archive-gallery article:nth-child(2) .image-button { height:clamp(500px,57vw,850px); }
+    .archive-gallery .image-button img { object-fit:contain; }
+    .archive-gallery .image-caption { font-size:9px; }
+    .archive-bottom { border-top:1px solid var(--line); margin-top:110px; padding-top:24px; display:flex; justify-content:space-between; gap:25px; }
+    .archive-bottom p { max-width:450px; color:#8d8984; margin:0; }
+    .result { background:#151212; color:var(--paper); padding:120px 0; }
+    .result-grid { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:13%; }
+    .result h2 { font:400 clamp(69px,9vw,151px)/.94 var(--serif); margin:35px 0 0; letter-spacing:-.07em; }
+    .result-copy { padding-top:60px; }
+    .result-copy p { font:400 clamp(20px,2.2vw,31px)/1.45 var(--serif); }
+    .result-copy small { display:block; color:#b7a9a2; margin-top:44px; line-height:1.8; font-size:12px; max-width:440px; }
+    .result-chips { display:flex; gap:9px; flex-wrap:wrap; margin-top:40px; }
+    .result-chips span { border:1px solid #6d615f; padding:10px 14px; font:500 10px var(--geo); text-transform:uppercase; letter-spacing:.12em; }
+    .cta { background:#080808; padding:120px 0 100px; position:relative; overflow:hidden; }
+    .cta .pre { display:flex; align-items:center; gap:20px; font:500 10px var(--geo); letter-spacing:.2em; text-transform:uppercase; color:#a59b94; }
+    .cta .pre:before { content:""; width:8px; height:8px; border-radius:50%; background:#8b3535; box-shadow:0 0 14px #8b3535; }
+    .cta h2 { font:400 clamp(100px,16vw,260px)/.84 var(--serif); letter-spacing:-.084em; max-width:1500px; margin:67px 0 50px; }
+    .cta h2 em { color:#987c77; font-style:italic; }
+    .cta-actions { margin-bottom:0; }
+    .cta-actions p { max-width:540px; margin:0; color:#a39b95; font-size:16px; line-height:1.7; }
+    .reveal { opacity:0; transform:translateY(42px); transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity:1; transform:none; }
+    .reveal[data-delay="1"] { transition-delay:.12s; }
+    .reveal[data-delay="2"] { transition-delay:.26s; }
+    .lightbox { position:fixed; inset:0; background:rgba(5,5,5,.97); z-index:200; display:grid; grid-template-rows:80px 1fr 84px; opacity:0; visibility:hidden; pointer-events:none; transition:.35s; }
+    .lightbox.open { opacity:1; visibility:visible; pointer-events:auto; }
+    .lightbox-top,.lightbox-bottom { display:flex; justify-content:space-between; align-items:center; padding:0 34px; gap:30px; font:500 10px var(--geo); text-transform:uppercase; letter-spacing:.15em; color:#a79e97; }
+    .lightbox-top button { font:500 11px var(--geo); text-transform:uppercase; letter-spacing:.14em; border:1px solid #65605c; background:none; padding:10px 13px; }
+    .lightbox-media { position:relative; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 100px; }
+    .lightbox-media img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+    .lightbox-control { position:absolute; top:50%; transform:translateY(-50%); border:1px solid #504d4a; background:rgba(20,20,20,.7); width:45px; height:45px; border-radius:50%; display:grid; place-items:center; font-size:21px; }
+    .lightbox-control.previous { left:30px; }
+    .lightbox-control.next { right:30px; }
+    .lightbox-bottom .current { font:400 25px var(--serif); color:#ded4cd; }
+    @media (min-width:1600px) { .hero-content { padding-left:9%; } }
+    @media (max-width:1100px) { .hero-title { font-size:17vw; } .chapter-heading { gap:5%; } .portrait-story { gap:5%; } .hero-content { padding-left:8%; } .hero-v-line { left:31px; } .strategy-head { gap:4%; } .section-shell { width:calc(100% - 64px); } }
+    @media (max-width:720px) {
+      .section-shell { width:calc(100% - 38px); }
+      .hero { height:100svh; min-height:690px; }
+      .hero-photo { width:100%; height:78%; top:12%; right:0; }
+      .hero-photo img { object-position:49% 23%; filter:brightness(.68) saturate(.75); }
+      .hero-photo:before { background:linear-gradient(0deg,#090909 0%,rgba(0,0,0,.13) 30%,rgba(0,0,0,.23) 65%,#090909 100%),linear-gradient(90deg,rgba(0,0,0,.5),transparent 80%); }
+      .hero-content { padding:42px 19px 28px; }
+      .hero-top { gap:21px; align-items:start; }
+      .hero-top .eyebrow { font-size:8px; letter-spacing:.13em; }
+      .hero-middle { margin-top:30px; }
+      .hero-title { font-size:20vw; letter-spacing:-.08em; }
+      .hero-sub h2 { font-size:31px; margin-top:25px; max-width:240px; }
+      .hero-bottom .meta { gap:22px; }
+      .hero-bottom .meta span { font-size:8px; max-width:110px; }
+      .scroll-cue { font-size:8px; gap:9px; }
+      .scroll-cue .arrow { width:33px; height:33px; }
+      .project-index, .hero-v-line { display:none; }
+      .ticker { height:51px; }
+      .ticker-track span { font-size:9px; }
+      .manifesto { padding:93px 0 92px; }
+      .manifesto h2 { font-size:clamp(53px,12vw,94px); margin:49px 0 40px; }
+      .manifesto-foot { align-items:start; }
+      .manifesto-foot p { font-size:15px; margin:0; max-width:270px; }
+      .asterisk { font-size:47px; }
+      .chapter { padding:85px 0 100px; }
+      .chapter-top { margin-bottom:45px; }
+      .chapter-heading { display:block; margin-bottom:44px; }
+      .chapter-heading h2 { font-size:clamp(68px,13vw,100px); }
+      .chapter-heading p { margin:30px 0 0; max-width:340px; }
+      .portrait-story { grid-template-columns:1fr; gap:45px; }
+      .portrait-story .left-portrait { height:calc(100vw - 55px); max-height:none; }
+      .right-portrait { padding-top:0; display:grid; grid-template-columns:1fr .65fr; align-items:end; gap:18px; }
+      .right-portrait .image-button { height:77vw; }
+      .right-portrait .copy { font-size:22px; margin:0; }
+      .right-portrait .image-caption { grid-column:1/-1; margin-top:-7px; }
+      .image-caption { font-size:8px; }
+      .strategy { padding:85px 0; }
+      .strategy-head { grid-template-columns:1fr; margin:0 0 55px; }
+      .strategy-head h2 { font-size:90px; }
+      .strategy-head .description { justify-self:start; font-size:25px; margin-top:27px; }
+      .strategy-columns { grid-template-columns:1fr; }
+      .strategy-point { min-height:0; padding:21px 0 33px; }
+      .strategy-point + .strategy-point { padding:21px 0 33px; border-left:0; border-top:1px solid #bdb5ad; }
+      .strategy-point h3 { font-size:37px; margin:16px 0 8px; }
+      .details { padding:85px 0 100px; }
+      .details-head { grid-template-columns:1fr; gap:20px; margin-bottom:55px; }
+      .details h2 { font-size:92px; }
+      .details-head p { font-size:15px; }
+      .detail-stack { grid-template-columns:1fr 1fr; gap:12px; }
+      .detail-stack .image-button:first-child { height:70vw; }
+      .detail-stack .image-button:last-child { height:80vw; }
+      .detail-stack .first { margin-top:50px; }
+      .detail-stack .last { margin-bottom:0; }
+      .handwritten { font-size:20px; margin-top:37px; }
+      .quiet-line { padding:80px 19px; }
+      .quiet-line p { font-size:clamp(53px,10vw,85px); }
+      .editorial { padding:80px 0 100px; }
+      .editorial .chapter-heading h2 { font-size:95px; }
+      .editorial-frames { gap:11px; }
+      .editorial-card:first-child { padding-top:40px; }
+      .editorial-card .image-button { height:70vw; }
+      .editorial-card:nth-child(2) .image-button { height:61vw; }
+      .editorial-note { font-size:9px; margin-top:28px; }
+      .campaign { padding:85px 0 90px; }
+      .campaign-title { font-size:clamp(78px,14vw,120px); margin:23px 0 45px; }
+      .campaign-images { gap:10px; align-items:start; }
+      .campaign-images .art-image { height:67vw; }
+      .campaign-side { padding-top:40px; }
+      .campaign-side .image-button { height:54vw; }
+      .campaign-side .statement { margin:25px 0 0; font-size:22px; }
+      .process { padding:85px 0; }
+      .process-head { display:block; margin-bottom:50px; }
+      .process h2 { font-size:100px; }
+      .process-head p { margin-top:25px; }
+      .process-row { grid-template-columns:28px 1fr 17px; gap:15px; padding:19px 0; }
+      .process-row h3 { font-size:29px; }
+      .process-row p { grid-column:2/3; grid-row:2; font-size:12px; }
+      .process-row .plus { grid-column:3; grid-row:1; }
+      .archive { padding:85px 0 100px; }
+      .archive-head { display:block; margin-bottom:45px; }
+      .archive h2 { font-size:clamp(77px,14vw,120px); }
+      .archive-head p { margin-top:23px; }
+      .archive-gallery { gap:10px; grid-template-columns:1fr 1fr; }
+      .archive-gallery article:nth-child(1) { margin-top:35px; }
+      .archive-gallery article:nth-child(2) { margin-top:0; }
+      .archive-gallery article:nth-child(3) { grid-column:1/-1; margin-top:30px; margin-left:23%; width:62%; }
+      .archive-gallery .image-button { height:66vw; }
+      .archive-gallery article:nth-child(2) .image-button { height:83vw; }
+      .archive-gallery article:nth-child(3) .image-button { height:100vw; }
+      .archive-bottom { margin-top:65px; }
+      .archive-bottom p { font-size:12px; }
+      .result { padding:85px 0; }
+      .result-grid { grid-template-columns:1fr; gap:20px; }
+      .result h2 { font-size:88px; }
+      .result-copy { padding-top:0; }
+      .result-copy p { font-size:25px; }
+      .result-chips { margin-top:23px; }
+      .cta { padding:80px 0 70px; }
+      .cta h2 { font-size:17vw; margin:55px 0 40px; }
+      .cta-actions { margin-bottom:0; }
+      .lightbox { grid-template-rows:67px 1fr 73px; }
+      .lightbox-media { padding:0 43px; }
+      .lightbox-control { width:32px; height:32px; }
+      .lightbox-control.previous { left:5px; }
+      .lightbox-control.next { right:5px; }
+      .lightbox-top,.lightbox-bottom { padding:0 12px; font-size:9px; }
+    }
+    @media (max-width:370px) { .hero-title { font-size:19vw; } .hero-top { gap:12px; } .hero-bottom .meta span:nth-child(2) { display:none; } .archive h2 { font-size:68px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *:before, *:after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; } .reveal { opacity:1; transform:none; } .hero-photo img { transform:none; } }
+  </style>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="project-index" aria-hidden="true">AVOZA — SELECTED CONCEPT / 001 — 2026</div>
+  <main>
+    <section class="hero grain" id="top" aria-labelledby="heroTitle">
+      <button class="hero-photo" data-image="0" aria-label="View emerald necklace and earring photograph"><img src="assets/01-hero-emerald.webp" alt="Warmly lit close-up of intricate emerald-toned necklace and statement earring" fetchpriority="high" /></button>
+      <div class="hero-v-line" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-top"><span class="eyebrow">AVOZA / Independent concept</span><span class="eyebrow">Fashion — Jewellery / 2026</span></div>
+        <div class="hero-middle"><h1 id="heroTitle" class="hero-title">ÉRAYA<span style="color:#d9c8bf">.</span></h1><div class="hero-sub"><h2>Not just worn.<br /><em>Remembered.</em></h2></div></div>
+        <div class="hero-bottom"><div class="meta"><span>Brand world<br />Art direction<br />Editorial exploration</span><span>Self-initiated<br />Concept case study</span></div><a href="#the-story" class="scroll-cue">Scroll to explore <span class="arrow" aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NOT JUST WORN</span><b>✦</b><span>FELT THROUGH TIME</span><b>✦</b><span>JEWELLERY WITH A POINT OF VIEW</span><b>✦</b><span>NOT JUST WORN</span><b>✦</b><span>FELT THROUGH TIME</span><b>✦</b><span>JEWELLERY WITH A POINT OF VIEW</span><b>✦</b></div></div>
+
+    <section id="the-story" class="manifesto">
+      <div class="section-shell"><div class="manifesto-header eyebrow"><span>01 / The thought</span><span>A jewellery brand imagined differently</span></div>
+        <h2 class="reveal">Some things are worn. <em>Others become part of who we are.</em></h2>
+        <div class="manifesto-foot reveal"><span class="asterisk" aria-hidden="true">✳</span><p>ÉRAYA begins with a simple proposition: jewellery is personal before it is precious. We set out to imagine a brand language built around intimacy, individuality and quiet confidence.</p></div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="identityTitle"><div class="section-shell">
+      <div class="chapter-top eyebrow"><span>01.1 / The human element</span><span>Emotion before ornament</span></div>
+      <div class="chapter-heading"><h2 id="identityTitle" class="reveal">The beauty<br /><em>of being.</em></h2><p class="reveal" data-delay="1">No perfectly polished personas. No one way to wear something beautiful. Just pieces that belong to real, individual lives.</p></div>
+      <div class="portrait-story"><div><button class="image-button left-portrait reveal" data-image="1" aria-label="View intimate jewellery portrait"><img src="assets/02-portrait.webp" alt="Low-key portrait wearing layered gold jewellery" loading="lazy" /><span class="view-mark">View visual</span></button><div class="image-caption"><span>Portraiture / Everyday self</span><span class="num">01—12</span></div></div>
+        <div class="right-portrait"><button class="image-button reveal" data-image="2" aria-label="View sculptural diamond necklace photograph"><img src="assets/03-diamond-necklace.webp" alt="Diamond jewellery photographed through a narrow, softly torn paper opening" loading="lazy"/><span class="view-mark">View visual</span></button><div class="copy reveal" data-delay="1">The image language moves between closeness and distance, revealing just enough to make someone look again.</div><div class="image-caption"><span>Fine detail / Framing experiment</span><span class="num">02—12</span></div></div>
+      </div></div>
+    </section>
+
+    <section class="strategy"><div class="section-shell"><div class="chapter-top eyebrow"><span>02 / The strategic direction</span><span>What gives the idea meaning</span></div>
+      <div class="strategy-head"><h2 class="reveal">A point<br />of view.</h2><div class="description reveal" data-delay="1">Instead of selling adornment as a finishing touch, this imaginary brand positions it as a form of self-expression.</div></div>
+      <div class="strategy-columns"><div class="strategy-point reveal"><span class="point-no">01 — POSITIONING</span><h3>Personal, always.</h3><p>Consider the person before the product. Every frame should feel like someone's moment.</p></div><div class="strategy-point reveal" data-delay="1"><span class="point-no">02 — CHARACTER</span><h3>Soft with an edge.</h3><p>Intimate styling meets unapologetically bold crops, contrasts and colour.</p></div><div class="strategy-point reveal" data-delay="2"><span class="point-no">03 — EXPRESSION</span><h3>Editorial by nature.</h3><p>Campaign imagery designed to feel collected, layered and lived-in—not catalogued.</p></div></div>
+    </div></section>
+
+    <section id="visual-world" class="details"><div class="section-shell"><div class="chapter-top eyebrow"><span>03 / The visual language</span><span>Light / Shadow / Detail</span></div>
+      <div class="details-head"><h2 class="reveal">Closer<br /><em>still.</em></h2><p class="reveal" data-delay="1">The art direction uses intimate, slightly unexpected framing—letting metal, stones, skin and shadow become their own visual vocabulary.</p></div>
+      <div class="detail-stack"><div class="first"><button class="image-button reveal" data-image="3" aria-label="View sapphire and pearl earring photograph"><img src="assets/04-sapphire-earring.webp" alt="Blue gemstone and pearl statement earring in a cool close-up through soft foreground shapes" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>In focus / 001</span><span class="num">03—12</span></div><div class="handwritten">An intimate perspective.</div></div>
+      <div class="last"><button class="image-button reveal" data-image="4" aria-label="View pendant in shadow"><img src="assets/05-shadow-pendant.webp" alt="Silver pendant hanging across dramatic geometric shadows on a dark sculptural pedestal" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>In shadow / 002</span><span class="num">04—12</span></div></div></div>
+    </div></section>
+
+    <section class="quiet-line"><div class="section-shell"><p class="reveal">Leave room for the <em>unexpected.</em></p></div></section>
+
+    <section class="editorial"><div class="section-shell"><div class="chapter-top eyebrow"><span>04 / Editorial design studies</span><span>Beauty made to be looked at</span></div>
+      <div class="chapter-heading"><h2 class="reveal">Cover<br /><em>stories.</em></h2><p class="reveal" data-delay="1">Graphic explorations where photography and type speak at the same volume. Different editorial identities are shown as part of the experimentation.</p></div>
+      <div class="editorial-frames"><article class="editorial-card"><button class="image-button reveal" data-image="5" aria-label="View Vogue-inspired editorial cover exploration"><img src="assets/06-editorial-cover.webp" alt="Monochrome fashion cover-style poster with turquoise-accented jewellery and typography" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>Editorial study / 01</span><span class="num">05—12</span></div></article>
+      <article class="editorial-card"><button class="image-button reveal" data-image="6" aria-label="View monochrome earring poster"><img src="assets/07-everyday-cover.webp" alt="Black-and-white portrait poster with bright enamel earring and oversized elegance headline" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>Editorial study / 02</span><span class="num">06—12</span></div></article></div>
+      <p class="editorial-note reveal">Exploratory posters retain their original visible titles as visual references; they are not represented as final ÉRAYA brand assets.</p>
+    </div></section>
+
+    <section class="campaign grain"><div class="section-shell"><div class="chapter-top eyebrow"><span>05 / The campaign world</span><span>Contrast is a language</span></div>
+      <h2 class="campaign-title reveal">Gentle.<br /><em>Never</em> timid.</h2>
+      <div class="campaign-images"><div><button class="image-button art-image reveal" data-image="7" aria-label="View bold red jewellery artwork"><img src="assets/08-artistic.webp" alt="Vivid red close-up portrait displaying a slender gold necklace, with ARTISTIC campaign typography" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>Colour study / Statement</span><span class="num">07—12</span></div></div>
+      <div class="campaign-side"><button class="image-button reveal" data-image="8" aria-label="View minimalist monochrome jewellery poster"><img src="assets/09-effortless.webp" alt="Deep-shadow monochrome portrait highlighting a gemstone ring with effortless editorial type" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>Monochrome study / Gesture</span><span class="num">08—12</span></div><p class="statement reveal">A campaign world with space for softness and the confidence to disrupt it.</p></div></div>
+    </div></section>
+
+    <section id="execution" class="process"><div class="section-shell"><div class="chapter-top eyebrow"><span>06 / Our creative framework</span><span>From idea to imagined identity</span></div>
+      <div class="process-head"><h2 class="reveal">Built with<br /><em>intention.</em></h2><p class="reveal" data-delay="1">A conceptual creative framework for taking a jewellery label from a product-first presentation into a recognizable brand world.</p></div>
+      <div class="process-rows"><div class="process-row reveal"><span class="index">01</span><h3>Brand positioning</h3><p>A brand idea centred on personal meaning, individuality and everyday expression.</p><span class="plus">↗</span></div><div class="process-row reveal"><span class="index">02</span><h3>Creative direction</h3><p>Visual principles for composition, treatment, type, imagery and tonal contrast.</p><span class="plus">↗</span></div><div class="process-row reveal"><span class="index">03</span><h3>Editorial exploration</h3><p>Cover studies, product-detail compositions and varied image treatments.</p><span class="plus">↗</span></div><div class="process-row reveal"><span class="index">04</span><h3>Digital storytelling</h3><p>A scroll-led case-study presentation that turns photographs into a narrative.</p><span class="plus">↗</span></div></div>
+    </div></section>
+
+    <section id="archive" class="archive"><div class="section-shell"><div class="chapter-top eyebrow"><span>07 / The visual archive</span><span>Three further experiments</span></div>
+      <div class="archive-head"><h2 class="reveal">Fragments<br /><em>& forms.</em></h2><p class="reveal" data-delay="1">Materials, memories and editorial treatments: a final set of images exploring the many different ways a jewellery story can be told.</p></div>
+      <div class="archive-gallery"><article><button class="image-button reveal" data-image="9" aria-label="View Éraya typography and earring poster"><img src="assets/10-eraya-poster.webp" alt="Graphic black-and-white poster combining the Éraya name with a warm inset photograph of a dangling earring" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>Identity exploration</span><span class="num">09—12</span></div></article>
+      <article><button class="image-button reveal" data-image="10" aria-label="View gemstone jewellery styled on book pages"><img src="assets/11-heritage.webp" alt="Red gemstone jewellery laid on vintage Marathi-language book pages with delicate botanical styling" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>Culture / Object / Memory</span><span class="num">10—12</span></div></article>
+      <article><button class="image-button reveal" data-image="11" aria-label="View experimental jewellery cover"><img src="assets/12-icarus.webp" alt="Jewellery fashion image with silver rings and lace styling in a tightly framed editorial portrait" loading="lazy"/><span class="view-mark">View visual</span></button><div class="image-caption"><span>Independent cover experiment</span><span class="num">11—12</span></div></article></div>
+      <div class="archive-bottom"><span class="eyebrow">Imagery / Creative exploration / 2026</span><p>This archive brings together supplied photographs and graphic treatments with distinct existing editorial titles; the page presents them as reference explorations within one proposed creative direction.</p></div>
+    </div></section>
+
+    <section class="result"><div class="section-shell"><div class="chapter-top eyebrow"><span>08 / The creative outcome</span><span>A concept, not a performance claim</span></div>
+      <div class="result-grid"><h2 class="reveal">More than<br /><em>pretty.</em></h2><div class="result-copy reveal"><p>A brand world intended to feel as personal and memorable as the jewellery itself.</p><div class="result-chips"><span>Positioning</span><span>Art direction</span><span>Editorial design</span><span>Visual storytelling</span></div><small>This is a self-initiated portfolio concept, not commissioned client work. No sales lift, revenue, reach or campaign performance is claimed. Uploaded visuals are presented as creative studies, not as verified assets from a single live brand.</small></div></div>
+    </div></section>
+
+    <section class="cta" id="contact"><div class="section-shell"><div class="pre">The next story could be yours.</div><h2 class="reveal">Make noise.<br /><em>Mean</em> something.</h2>
+      <div class="cta-actions"><p>AVOZA turns the way people see a brand into the way people remember it. Have something you want to build?</p></div>
+    </div></section>
+  </main>
+
+  <aside class="lightbox" id="lightbox" aria-label="Image gallery" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-top"><span>ÉRAYA / Visual studies</span><button id="closeLightbox" aria-label="Close image gallery">Close ✕</button></div>
+    <div class="lightbox-media"><button class="lightbox-control previous" id="lightboxPrev" aria-label="Previous image">‹</button><img id="lightboxImage" src="" alt="" /><button class="lightbox-control next" id="lightboxNext" aria-label="Next image">›</button></div>
+    <div class="lightbox-bottom"><span id="lightboxCaption">Editorial visual</span><span class="current" id="lightboxCount">01 / 12</span><span>← / → to explore</span></div>
+  </aside>
+
+  <script>
+  (() => {
+    const progress = document.getElementById('progress');
+    const lightbox = document.getElementById('lightbox');
+    const closeLightbox = document.getElementById('closeLightbox');
+    const photos = Array.from(document.querySelectorAll('[data-image]'));
+    const lightboxImg = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCount = document.getElementById('lightboxCount');
+    let current = 0;
+    let lastFocus = null;
+
+    const updateScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    };
+    window.addEventListener('scroll', updateScroll, {passive:true});
+    updateScroll();
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const observer = new IntersectionObserver((entries, io) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        });
+      }, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+
+    function showLightbox(i) {
+      current = (i + photos.length) % photos.length;
+      const source = photos[current].querySelector('img');
+      lightboxImg.src = source.currentSrc || source.src;
+      lightboxImg.alt = source.alt;
+      const caption = photos[current].closest('article')?.querySelector('.image-caption span:first-child') || photos[current].parentElement?.querySelector('.image-caption span:first-child');
+      lightboxCaption.textContent = caption?.textContent || 'AVOZA / Jewellery imagery';
+      lightboxCount.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(photos.length).padStart(2,'0');
+    }
+    function openLightbox(i) {
+      lastFocus = document.activeElement;
+      showLightbox(i);
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden','false');
+      document.body.classList.add('lock');
+      closeLightbox.focus();
+    }
+    function hideLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden','true');
+      document.body.classList.remove('lock');
+      lightboxImg.removeAttribute('src');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+    photos.forEach((photo,i) => photo.addEventListener('click', () => openLightbox(i)));
+    closeLightbox.addEventListener('click', hideLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', () => showLightbox(current - 1));
+    document.getElementById('lightboxNext').addEventListener('click', () => showLightbox(current + 1));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) hideLightbox();
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') showLightbox(current - 1);
+      if (e.key === 'ArrowRight') showLightbox(current + 1);
+      if (e.key === 'Tab') { const buttons = [closeLightbox,document.getElementById('lightboxPrev'),document.getElementById('lightboxNext')]; if (e.shiftKey && document.activeElement===buttons[0]) { e.preventDefault(); buttons[2].focus(); } else if (!e.shiftKey && document.activeElement===buttons[2]) { e.preventDefault(); buttons[0].focus(); } }
+    });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) hideLightbox(); });
+  })();
+  </script>
+</body>
+</html>
