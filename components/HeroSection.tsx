@@ -1,14 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
-import { AVOZA2_PROJECTS } from "../data/avoza2Projects";
 import { Section } from "./Section";
 
 export default function HeroSection() {
-  const workStrip = AVOZA2_PROJECTS.filter((p) => p.showOnHome).slice(0, 4);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,19 +31,6 @@ export default function HeroSection() {
           { autoAlpha: 0, y: 18 },
           { autoAlpha: 1, y: 0, duration: 0.6, clearProps: "transform,opacity,visibility" },
           "-=0.4"
-        )
-        .fromTo(
-          ".hero-ed-card",
-          { autoAlpha: 0, y: 20, clipPath: "inset(10% 0% 0% 0%)" },
-          {
-            autoAlpha: 1,
-            y: 0,
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: 0.7,
-            stagger: 0.08,
-            clearProps: "transform,opacity,visibility,clipPath",
-          },
-          "-=0.35"
         );
     }, el);
 
@@ -89,37 +73,6 @@ export default function HeroSection() {
               </Link>
             </div>
           </div>
-        </div>
-
-        <div className="hero-ed-strip" aria-label="Selected work and concepts">
-          {workStrip.map((proj, idx) => (
-            <Link
-              key={proj.slug}
-              href={`/work/${proj.slug}`}
-              className="hero-ed-card"
-              data-cursor="VIEW"
-            >
-              <div className="hero-ed-card-media">
-                <Image
-                  src={proj.heroImage.src}
-                  alt={proj.heroImage.alt}
-                  width={proj.heroImage.width}
-                  height={proj.heroImage.height}
-                  sizes="(max-width: 720px) 50vw, 25vw"
-                  priority={idx < 2}
-                  className="hero-ed-card-img"
-                />
-              </div>
-              <div className="hero-ed-card-meta">
-                <span className="display hero-ed-card-title">
-                  {proj.homeDisplayTitle || proj.title}
-                </span>
-                <span className="mono hero-ed-card-badge">
-                  {proj.category}
-                </span>
-              </div>
-            </Link>
-          ))}
         </div>
       </div>
     </Section>
