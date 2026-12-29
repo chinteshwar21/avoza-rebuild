@@ -207,7 +207,7 @@ export const AVOZA2_PROJECTS: Avoza2Project[] = [
         },
       },
       {
-        src: "/projects/eraya/assets/eraya-elegancia-stud.png",
+        src: "/projects/eraya/assets/eraya-elegancia-stud.jpg",
         width: 3712,
         height: 3872,
         alt: "Monochrome portrait showcasing the turquoise and gold crescent stud earring",
