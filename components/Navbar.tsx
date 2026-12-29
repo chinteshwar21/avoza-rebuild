@@ -19,10 +19,21 @@ export default function Navbar() {
     <header className="navbar">
       <div className="wrap navbar-inner">
         <Link
-          href="/"
+          href="/#hero"
           className="navbar-brand"
           aria-label={`${CONTENT.site.name} — ${CONTENT.site.type}`}
-          onClick={() => setMenuOpen(false)}
+          onClick={(e) => {
+            setMenuOpen(false);
+            if (pathname === "/") {
+              e.preventDefault();
+              const hero = document.getElementById("hero");
+              if (hero) {
+                hero.scrollIntoView({ behavior: "smooth", block: "start" });
+              } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }
+          }}
         >
           <Image
             src={CONTENT.site.assets.logoMarkInk}
