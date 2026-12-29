@@ -736,7 +736,7 @@ section[id] {
 
 /* ==================== 1B. EDITORIAL HERO (.hero-ed) ==================== */
 .hero-ed {
-  padding: clamp(44px, 7vw, 96px) 0 clamp(56px, 8vw, 104px);
+  padding: clamp(28px, 4vw, 56px) 0 clamp(48px, 6vw, 88px);
 }
 
 .hero-ed-wrap {
@@ -755,8 +755,8 @@ section[id] {
 }
 
 .hero-ed-h1 {
-  font-size: clamp(2.1rem, 6vw, 5.4rem);
-  line-height: 0.96;
+  font-size: clamp(2.35rem, 6vw, 5.4rem);
+  line-height: 0.94;
   letter-spacing: -0.02em;
   max-width: 14ch;
   color: var(--ink);
@@ -820,112 +820,6 @@ section[id] {
 .hero-ed-link:hover {
   color: var(--crimson);
   border-bottom-color: var(--crimson);
-}
-
-/* Asymmetric Magazine Poster Hero (.hero-mag) */
-.hero-mag {
-  padding: clamp(32px, 5vw, 72px) 0 clamp(48px, 6vw, 88px);
-}
-
-.hero-mag-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
-}
-
-.hero-mag-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.hero-mag-h1 {
-  max-width: 12ch;
-}
-
-.hero-mag-sub-row {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.hero-mag-meta {
-  width: 100%;
-  margin-top: clamp(24px, 3vw, 36px);
-  padding-top: 14px;
-  border-top: 1px solid var(--line-paper);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px 20px;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  color: var(--muted-paper);
-}
-
-.hero-mag-poster {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.hero-mag-frame {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  width: 100%;
-  max-width: 460px;
-  margin-left: auto;
-  overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid var(--line-paper);
-  background: var(--muted);
-}
-
-.hero-mag-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-mag-caption {
-  width: 100%;
-  max-width: 460px;
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  color: var(--muted-paper);
-}
-
-.hero-mag-caption-link {
-  color: var(--ink);
-  transition: color 0.25s var(--ease);
-}
-
-.hero-mag-caption-link:hover {
-  color: var(--crimson);
-}
-
-@media (max-width: 900px) {
-  .hero-mag-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .hero-mag-frame,
-  .hero-mag-caption {
-    max-width: 100%;
-    margin-left: 0;
-  }
-
-  .hero-mag-frame {
-    aspect-ratio: 4 / 3;
-  }
 }
 
 .hero-ed-strip {
