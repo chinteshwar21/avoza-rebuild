@@ -38,7 +38,7 @@ export default function VeroLoader() {
   const rafRef = useRef<number>(0);
   const isLoadedRef = useRef<boolean>(false);
 
-  const { loader, media } = CONTENT.hero;
+  const { loader } = CONTENT.hero;
 
   const updateHoleRatio = useCallback(() => {
     if (loaderRef.current && typeof window !== "undefined") {
@@ -87,14 +87,6 @@ export default function VeroLoader() {
       }, 780);
 
       hideTimer = setTimeout(() => {
-        const vid = loaderRef.current?.querySelector("video");
-        if (vid) {
-          try {
-            vid.pause();
-          } catch {
-            // ignore
-          }
-        }
         document.body.style.overflow = originalOverflow || "";
         hasPlayedHomeLoader = true;
         setDismissed(true);
@@ -139,15 +131,6 @@ export default function VeroLoader() {
       aria-hidden="true"
       suppressHydrationWarning
     >
-      <video
-        className="vero-loader-video"
-        src={media.videoSrc}
-        poster={media.posterSrc}
-        autoPlay
-        loop
-        muted
-        playsInline
-      />
       <div className="vero-loader-container">
         <div className="vero-loader-top">
           <p>{loader.topLine1}</p>

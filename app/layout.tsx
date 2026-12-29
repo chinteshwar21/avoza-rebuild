@@ -7,6 +7,7 @@ import SmoothScroll from "../components/SmoothScroll";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Chatbot from "../components/DeferredChatbot";
+import VeroLoader from "../components/VeroLoader";
 import ScrollReveal from "../components/ScrollReveal";
 import CustomCursor from "../components/CustomCursor";
 
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           SKIP TO CONTENT
         </a>
+        <VeroLoader />
         <SmoothScroll />
         <ScrollReveal />
         <CustomCursor />
