@@ -1391,7 +1391,7 @@ export const CONTENT: AvozaContent = {
         profilePath: "/team/kshitij",
         status: "LIVE",
         portrait: {
-          src: "/images/team-placeholder.jpg",
+          src: "/images/team-placeholder.svg",
           alt: "Kshitij Gajbhiye, Founder & Head Brand Strategist at AVOZA",
         },
         seo: {
@@ -1511,7 +1511,7 @@ export const CONTENT: AvozaContent = {
         profilePath: "/team/tushar",
         status: "LIVE",
         portrait: {
-          src: "/images/team-placeholder.jpg",
+          src: "/images/team-placeholder.svg",
           alt: "Tushar Malke, Events & Production Lead at AVOZA",
         },
         seo: {
@@ -1636,7 +1636,7 @@ export const CONTENT: AvozaContent = {
         shortBio:
           "Chinteshwar Pawar leads client relations at AVOZA and builds the systems that keep its promises. With two-plus years in web development and AI automation, he designs n8n funnels that turn social-media interest into booked calls, through intake, CRM, follow-up, payment and reminders. B.Tech, Computer Science. Based in India.",
         portrait: {
-          src: "/images/team-placeholder.jpg",
+          src: "/images/team-placeholder.svg",
           alt: "Portrait of Chinteshwar Pawar, Client Relations & Data at AVOZA",
           todo: "Portrait supplied (1000x1000); check if background-removed cutout is needed to match other team cutouts.",
         },
