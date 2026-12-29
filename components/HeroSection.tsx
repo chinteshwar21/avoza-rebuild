@@ -1,82 +1,119 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
 import { CONTENT } from "../data/content";
-import HeroWetpane from "./HeroWetpane";
 import { Section } from "./Section";
 
 export default function HeroSection() {
-  const { hero } = CONTENT;
-  const repeatTicker = [...hero.tickerItems, ...hero.tickerItems];
+  const { site, hero } = CONTENT;
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = rootRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.fromTo(
+        ".hero-ed-eyebrow",
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.5, clearProps: "transform,opacity,visibility" }
+      )
+        .fromTo(
+          ".hero-ed-h1",
+          { autoAlpha: 0, y: 22 },
+          { autoAlpha: 1, y: 0, duration: 0.68, clearProps: "transform,opacity,visibility" },
+          "-=0.3"
+        )
+        .fromTo(
+          ".hero-ed-sub-row",
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.55, clearProps: "transform,opacity,visibility" },
+          "-=0.35"
+        )
+        .fromTo(
+          ".hero-mag-poster",
+          { autoAlpha: 0, y: 18, clipPath: "inset(6% 0% 0% 0%)" },
+          {
+            autoAlpha: 1,
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 0.75,
+            clearProps: "transform,opacity,visibility,clipPath",
+          },
+          "-=0.5"
+        );
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <Section
       surface="body"
       id="hero"
-      className="hero-outer"
+      className="hero-ed hero-mag"
       aria-label={hero.ariaLabel}
     >
-      <div className="hero-frame">
-        <HeroWetpane
-          posterSrc={hero.media.posterSrc}
-          wetpaneSrc={hero.media.wetpaneSrc}
-          alt={hero.media.alt}
-        />
+      <div ref={rootRef} className="wrap hero-mag-grid">
+        <div className="hero-mag-copy">
+          <p className="sec-kicker mono hero-ed-eyebrow">
+            <span className="sec-dot" aria-hidden="true" />
+            <span>
+              {site.name} · {hero.metaRight}
+            </span>
+          </p>
 
-        <div className="hero-scrim" aria-hidden="true" />
+          <h1 className="display hero-ed-h1 hero-mag-h1">
+            MAKE THE BRAND{" "}
+            <span className="hero-ed-accent">IMPOSSIBLE</span> TO IGNORE.
+          </h1>
 
-        <div className="wrap hero-overlay">
-          <div className="mono hero-meta-bar">
+          <div className="hero-ed-sub-row hero-mag-sub-row">
+            <p className="hero-ed-sub">{hero.description}</p>
+
+            <div className="hero-ed-actions">
+              <Link href="/#contact" className="btn hero-ed-cta">
+                <span>START A PROJECT</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+              <Link href="/#work" className="mono hero-ed-link">
+                <span>SEE THE WORK</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="mono hero-mag-meta">
             <span>{hero.metaLeft}</span>
-            <span>{hero.metaRight}</span>
+            <span>{site.locationShort.toUpperCase()}</span>
+            <span>REPLY: {site.responseGuarantee.toUpperCase()}</span>
           </div>
+        </div>
 
-          <div className="hero-headline-block">
-            <p className="mono hero-kicker-text">{hero.kicker}</p>
-            <div className="hero-wordmark-wrap">
-              <Image
-                src={hero.wordmarkSrc}
-                alt={hero.wordmarkAlt}
-                width={360}
-                height={84}
-                priority
-                className="hero-wordmark-inverted"
-              />
-            </div>
-            <h1 className="display hero-display-title">
-              {hero.taglinePrefix}
-              <span>{hero.taglineEmphasis}</span>
-              {hero.taglineSuffix}
-            </h1>
+        <figure className="hero-mag-poster">
+          <div className="hero-mag-frame">
+            <Image
+              src="/images/shoots/shoot-jewel.webp"
+              alt="AVOZA editorial brand production showcase"
+              width={1066}
+              height={1408}
+              priority
+              sizes="(max-width: 900px) 100vw, 38vw"
+              className="hero-mag-img"
+            />
           </div>
-
-          <div className="hero-desc-cta">
-            <p className="hero-desc-text">{hero.description}</p>
-            <Link href={hero.ctaHref} className="btn-dot">
-              <span className="btn-dot-fill" aria-hidden="true" />
-              <span>{hero.ctaLabel}</span>
-              <span className="btn-dot-arrow" aria-hidden="true">
-                ↗
-              </span>
+          <figcaption className="mono hero-mag-caption">
+            <span>ISSUE 01 / DIRECTION &amp; PRODUCTION</span>
+            <Link href="/work" className="hero-mag-caption-link">
+              ARCHIVE ↗
             </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="hero-ticker" aria-hidden="true">
-        <div className="hero-ticker-track">
-          {[0, 1].map((half) => (
-            <div key={half} className="hero-ticker-group">
-              {repeatTicker.map((item, idx) => (
-                <span key={`${half}-${idx}`} className="hero-ticker-item">
-                  <span>{item}</span>
-                  <span className="hero-ticker-star">✦</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+          </figcaption>
+        </figure>
       </div>
     </Section>
   );
