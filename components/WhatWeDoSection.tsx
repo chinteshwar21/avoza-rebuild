@@ -54,7 +54,7 @@ export default function WhatWeDoSection() {
       columns={2}
       aspect={0.58}
       radius={24}
-      length={3.2}
+      length={2.4}
       tint="#e70000"
       tintInk="#ffffff"
       curl={100}

@@ -39,19 +39,13 @@ export const metadata: Metadata = {
     : undefined,
   title: homeSeo.title,
   description: homeSeo.description,
+  // No title/description here: Next fills them from each page, so shares don't all show the homepage.
   openGraph: {
-    title: homeSeo.title,
-    description: homeSeo.description,
     images: [{ url: homeSeo.ogImage, width: 1200, height: 630 }],
     locale: "en_IN",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: homeSeo.title,
-    description: homeSeo.description,
-    images: [homeSeo.ogImage],
-  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
