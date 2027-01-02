@@ -24,15 +24,19 @@ type Props = {
   className?: string;
 };
 
-const SEG = 24;
+const SEG = 16;
 const HALF = SEG / 2;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function Face({ card }: { card: DealCard }) {
+const FILL_MASK =
+  "radial-gradient(circle at 100% 0%, #000 calc(var(--fill) * 150% - 40%), transparent calc(var(--fill) * 150%))";
+
+// Curled strips render solid tint: animating the mask on every strip is what made the deal lag.
+function Face({ card, curled = false }: { card: DealCard; curled?: boolean }) {
   return (
     <>
-      <div className="card-deal-face-layer">{card.content}</div>
+      {!curled && <div className="card-deal-face-layer">{card.content}</div>}
       <div
         className="card-deal-face-layer"
         style={{
@@ -40,10 +44,7 @@ function Face({ card }: { card: DealCard }) {
           ["--deal-ink" as string]: "var(--tint-ink)",
           ["--deal-mute" as string]:
             "color-mix(in srgb, var(--tint-ink) 78%, transparent)",
-          maskImage:
-            "radial-gradient(circle at 100% 0%, #000 calc(var(--fill) * 150% - 40%), transparent calc(var(--fill) * 150%))",
-          WebkitMaskImage:
-            "radial-gradient(circle at 100% 0%, #000 calc(var(--fill) * 150% - 40%), transparent calc(var(--fill) * 150%))",
+          ...(!curled && { maskImage: FILL_MASK, WebkitMaskImage: FILL_MASK }),
         }}
       >
         {card.content}
@@ -70,42 +71,33 @@ function Face({ card }: { card: DealCard }) {
   );
 }
 
-function Strip({ card, side, k }: { card: DealCard; side: 1 | -1; k: number }) {
-  const a = side > 0 ? 0.5 + k / SEG : 0.5 - (k + 1) / SEG;
-  const b = 1 - a - 1 / SEG;
-  const pct = (v: number) => `calc(${(v * 100).toFixed(3)}% - 1px)`;
-  const turn =
-    side > 0
-      ? `rotateY(calc(var(--r) * ${k === 0 ? 0.5 : 1}deg))`
-      : `rotateY(calc(var(--l) * ${k === 0 ? -0.5 : -1}deg))`;
-
+// Each strip is a narrow box, not a clipped full card: Chrome drops full-size planes that intersect in 3D.
+function Strip({ card, i }: { card: DealCard; i: number }) {
+  const left = i < HALF;
+  // 2px laps hide the seams; the outer ends stay flush for the rounded corners.
+  const l = i > 0 && i <= HALF ? 2 : 0;
+  const r = i >= HALF && i < SEG - 1 ? 2 : 0;
   return (
     <div
-      className="card-deal-strip-node"
+      className="card-deal-strip"
       style={{
-        width: k === 0 ? `${100 / SEG}%` : "100%",
-        ...(side > 0
-          ? { left: k === 0 ? "50%" : "100%", transformOrigin: "0 50%" }
-          : { right: k === 0 ? "50%" : "100%", transformOrigin: "100% 50%" }),
-        transform: turn,
+        left: `calc(${(i / SEG) * 100}% - ${l}px)`,
+        width: `calc(${100 / SEG}% + ${l + r}px)`,
+        transformOrigin: left ? "100% 50%" : `${l}px 50%`,
+        borderRadius:
+          i === 0
+            ? "var(--radius) 0 0 var(--radius)"
+            : i === SEG - 1
+              ? "0 var(--radius) var(--radius) 0"
+              : undefined,
       }}
     >
       <div
-        className="card-deal-strip-clip"
-        style={{
-          left: `${(-a * SEG * 100).toFixed(3)}%`,
-          width: `${SEG * 100}%`,
-          borderRadius: "var(--radius)",
-          clipPath: `inset(0 ${pct(b)} 0 ${pct(a)})`,
-        }}
+        className="card-deal-strip-face"
+        style={{ left: `calc(var(--w) * ${-i / SEG} + ${l}px)`, width: "var(--w)" }}
       >
-        <Face card={card} />
+        <Face card={card} curled />
       </div>
-      {k + 1 < HALF && (
-        <div className="card-deal-strip-next">
-          <Strip card={card} side={side} k={k + 1} />
-        </div>
-      )}
     </div>
   );
 }
@@ -151,8 +143,9 @@ export function CardDeal({
     if (!sec || !pane) return;
 
     const els = [...pane.querySelectorAll<HTMLDivElement>("[data-card]")];
+    const backdrop = pane.querySelector<HTMLDivElement>("[data-backdrop]");
     const light = pane.querySelector<HTMLDivElement>("[data-light]");
-    if (!light) return;
+    if (!backdrop || !light) return;
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const n = els.length;
@@ -165,10 +158,12 @@ export function CardDeal({
     let grid: { x: number; y: number }[] = [];
     let overflow = 0;
     let side: number[] = [];
+    let drawn: string[] = [];
     let box = { x: 0, y: 0, w: 0, h: 0 };
     const glow = { x: 0, y: 0, tx: 0, ty: 0 };
 
     const layout = () => {
+      drawn = [];
       W = pane.clientWidth;
       H = pane.clientHeight;
       const { columns, aspect, length, headroom, footroom } = settings.current;
@@ -205,6 +200,7 @@ export function CardDeal({
 
       els.forEach((el) => {
         el.style.width = `${w}px`;
+        el.style.setProperty("--w", `${w}px`);
         el.style.height = `${size.h}px`;
         el.style.margin = `${-size.h / 2}px 0 0 ${-w / 2}px`;
       });
@@ -223,8 +219,8 @@ export function CardDeal({
       const target = reduced
         ? 1
         : clamp(-rect.top / Math.max(1, rect.height - H));
-      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 7));
-      pane.style.setProperty("--p", P.toFixed(4));
+      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 14));
+      backdrop.style.setProperty("--p", P.toFixed(4));
 
       const START = 0.04;
       const FLIGHT = n > 1 ? (0.8 - START) / (1 + (n - 1) * 0.32) : 0.76;
@@ -233,14 +229,18 @@ export function CardDeal({
         (P - (START + FLIGHT * 0.8)) / (0.95 - (START + FLIGHT * 0.8))
       );
       const pan = overflow * smooth(pt);
-      pane.style.setProperty("--pan", pan.toFixed(1));
 
       let landed = 0;
       els.forEach((el, i) => {
         const g = { x: grid[i].x, y: grid[i].y - pan };
         const s = side[i];
-        const run = reduced ? 9 : (P - START - i * STEP) / FLIGHT;
+        const run = reduced ? 9 : clamp((P - START - i * STEP) / FLIGHT, 0, 1.35);
         const t = clamp(run);
+        landed += smooth(clamp((t - 0.6) / 0.4)) / n;
+        // Waiting and landed cards don't change, so leave them alone.
+        const key = `${run}|${pan}`;
+        if (drawn[i] === key) return;
+        drawn[i] = key;
         const e = 1 - (1 - t) ** 1.45;
         const u = 1 - e;
         const from = {
@@ -264,10 +264,25 @@ export function CardDeal({
         const inner = bend / HALF;
         const outer = (bend * 0.08) / HALF;
         const flat = bend < 0.25;
-        (el.children[0] as HTMLElement).style.visibility = flat ? "hidden" : "";
-        (el.children[1] as HTMLElement).style.visibility = flat ? "" : "hidden";
-        el.style.setProperty("--r", (s < 0 ? inner : outer).toFixed(3));
-        el.style.setProperty("--l", (s < 0 ? outer : inner).toFixed(3));
+        (el.children[0] as HTMLElement).style.display = flat || t <= 0 ? "none" : "";
+        (el.children[1] as HTMLElement).style.display = flat ? "" : "none";
+        if (!flat && t > 0) {
+          const strips = el.children[0].children;
+          const sw = size.w / SEG;
+          for (const dir of [1, -1]) {
+            // Walk outwards from the centre, hinging each strip on the previous one's edge.
+            const turn = dir === -s ? inner : outer;
+            let sx = 0;
+            let sz = 0;
+            for (let k = 0; k < HALF; k++) {
+              const deg = turn * (k + 0.5);
+              const strip = strips[dir > 0 ? HALF + k : HALF - 1 - k] as HTMLElement;
+              strip.style.transform = `translate3d(${(dir * (sx - k * sw)).toFixed(2)}px, 0, ${sz.toFixed(2)}px) rotateY(${(dir * deg).toFixed(2)}deg)`;
+              sx += sw * Math.cos((deg * Math.PI) / 180);
+              sz -= sw * Math.sin((deg * Math.PI) / 180);
+            }
+          }
+        }
         const face =
           Math.cos((ry * Math.PI) / 180) * Math.cos((rx * Math.PI) / 180);
         el.style.setProperty("--sh", (0.35 * (1 - face * face)).toFixed(3));
@@ -281,9 +296,8 @@ export function CardDeal({
             : smooth(clamp(t / 0.55)) * (1 - smooth(clamp((run - 0.95) / 0.4)))
           ).toFixed(3)
         );
-        landed += smooth(clamp((t - 0.6) / 0.4)) / n;
       });
-      pane.style.setProperty("--form", landed.toFixed(3));
+      backdrop.style.setProperty("--form", landed.toFixed(3));
 
       const k = 1 - Math.exp(-dt * 6);
       glow.x += (glow.tx - glow.x) * k;
@@ -368,23 +382,25 @@ export function CardDeal({
             "--tint-ink": tintInk,
             "--shade": "var(--night)",
             "--radius": `${radius}px`,
-            "--p": 0,
-            "--form": 0,
-            "--pan": 0,
           } as CSSProperties
         }
       >
-        {children}
         <div
-          data-light
-          aria-hidden="true"
-          className="card-deal-light"
-          style={{
-            opacity: "var(--form)",
-            background:
-              "radial-gradient(circle 34vmax at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--tint) 85%, var(--white)) 0%, color-mix(in srgb, var(--tint) 42%, transparent) 38%, transparent 70%)",
-          }}
-        />
+          data-backdrop
+          style={{ display: "contents", "--p": 0, "--form": 0 } as CSSProperties}
+        >
+          {children}
+          <div
+            data-light
+            aria-hidden="true"
+            className="card-deal-light"
+            style={{
+              opacity: "var(--form)",
+              background:
+                "radial-gradient(circle 34vmax at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--tint) 85%, var(--white)) 0%, color-mix(in srgb, var(--tint) 42%, transparent) 38%, transparent 70%)",
+            }}
+          />
+        </div>
         <div className="card-deal-stage" aria-hidden="true">
           {cards.map((card, i) => (
             <div
@@ -393,14 +409,15 @@ export function CardDeal({
               className="card-deal-card"
               style={{ visibility: "hidden" }}
             >
-              <div data-strips className="card-deal-strips">
-                <Strip card={card} side={1} k={0} />
-                <Strip card={card} side={-1} k={0} />
+              <div data-strips className="card-deal-strips" style={{ display: "none" }}>
+                {Array.from({ length: SEG }, (_, k) => (
+                  <Strip key={k} card={card} i={k} />
+                ))}
               </div>
               <div
                 data-flat
                 className="card-deal-flat"
-                style={{ borderRadius: "var(--radius)", visibility: "hidden" }}
+                style={{ borderRadius: "var(--radius)", display: "none" }}
               >
                 <Face card={card} />
               </div>

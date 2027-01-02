@@ -1639,28 +1639,23 @@ section[id] {
 .card-deal-strips,
 .card-deal-flat,
 .card-deal-face-layer,
-.card-deal-shade,
-.card-deal-strip-next {
+.card-deal-shade {
   position: absolute;
   inset: 0;
 }
 
-.card-deal-strips,
-.card-deal-strip-next,
-.card-deal-strip-node {
+.card-deal-strips {
   transform-style: preserve-3d;
 }
 
-.card-deal-strip-node {
+.card-deal-strip,
+.card-deal-strip-face {
   position: absolute;
   top: 0;
   height: 100%;
 }
 
-.card-deal-strip-clip {
-  position: absolute;
-  top: 0;
-  height: 100%;
+.card-deal-strip {
   overflow: hidden;
 }
 
